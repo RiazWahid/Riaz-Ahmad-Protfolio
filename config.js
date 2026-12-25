@@ -9,7 +9,7 @@ window.PORTFOLIO_ADMIN_EMAIL = "riazbalochr678@gmail.com";
 window.PORTFOLIO_ADMIN_USER_ID = "52b8c517-90c7-414b-9a2e-ed16312c46ea";
 
 // The repository URL from the current project context.
-window.PORTFOLIO_SITE_URL = "https://github.com/RiazWahid/Riaz-Ahmad-Protfolio/";
+window.PORTFOLIO_SITE_URL = "https://riazwahid.github.io/Riaz-Ahmad-Protfolio/";
 
 // Keep the name `db`: the existing index.html and admin.html already use it.
 var db = window.supabase.createClient(
