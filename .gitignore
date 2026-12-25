@@ -1,0 +1,6 @@
+# Local function secrets and environment files must never be committed.
+supabase/functions/.env
+.env
+.env.*
+!.env.example
+!supabase/functions/.env.example

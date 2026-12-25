@@ -1,0 +1,2873 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CS Student Portfolio</title>
+    <meta
+      name="description"
+      content="Computer science student portfolio powered by Supabase, with a secure administrator login."
+    />
+    <meta property="og:title" content="CS Student Portfolio" />
+    <meta
+      property="og:description"
+      content="Computer science student portfolio powered by Supabase, with a secure administrator login."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ============================================================================
+         DESIGN SYSTEM — EDITORIAL BOTANICAL PORTFOLIO
+         ============================================================================ */
+      :root {
+        color-scheme: light;
+        --paper: #f7f8f4;
+        --surface: #ffffff;
+        --surface-tint: #eef3ef;
+        --band-sage: #eaf1ee;
+        --input-bg: #f6f8f6;
+        --input-border: #ccd7d0;
+        --line: #d9e1db;
+        --line-strong: #c2cec6;
+
+        --ink: #17211d;
+        --ink-secondary: #526058;
+        --ink-muted: #64716a;
+
+        --accent: #28694d;
+        --accent-deep: #1c4b37;
+        --accent-hover: #1f533d;
+        --gold: #ffcf66;
+        --danger: #a53d3d;
+
+        --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+        --font-body: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+        --header-height: 72px;
+        --container-max: 1120px;
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 18px;
+
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        --transition-fast: 180ms var(--ease-out);
+        --transition-fade: 450ms ease;
+      }
+
+      /* ============================================================================
+         BASE & RESET
+         ============================================================================ */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        margin: 0;
+        padding-top: var(--header-height);
+        min-height: 100vh;
+        background: var(--paper);
+        color: var(--ink);
+        overflow-x: clip;
+      }
+
+      img,
+      svg {
+        display: block;
+      }
+
+      button,
+      input,
+      textarea {
+        font-family: inherit;
+        font-size: inherit;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      .skip-link {
+        position: fixed;
+        top: -100px;
+        left: 16px;
+        z-index: 2000;
+        padding: 10px 16px;
+        border-radius: var(--radius-sm);
+        background: var(--accent-deep);
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: top var(--transition-fast);
+      }
+
+      .skip-link:focus {
+        top: 12px;
+      }
+
+      /* ============================================================================
+         LAYOUT & TYPOGRAPHY
+         ============================================================================ */
+      .container {
+        width: min(100% - 3rem, var(--container-max));
+        margin-inline: auto;
+      }
+
+      .section {
+        padding-block: 5.5rem;
+        border-top: 1px solid var(--line);
+        scroll-margin-top: var(--header-height);
+      }
+
+      .section-tinted {
+        background: #f1f5f2;
+      }
+
+      .section-header-split {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 2rem;
+        margin-bottom: 2.75rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .section-index {
+        margin: 0 0 0.45rem;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .section-heading {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.9rem, 3.4vw, 2.65rem);
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+      }
+
+      .section-subtitle {
+        margin: 0;
+        font-size: 0.96rem;
+        line-height: 1.55;
+        color: var(--ink-secondary);
+        max-width: 40ch;
+        text-align: right;
+      }
+
+      /* ============================================================================
+         3-ZONE EDITORIAL HEADER
+         ============================================================================ */
+      .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        height: var(--header-height);
+        background: rgba(247, 248, 244, 0.88);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .header-inner {
+        width: min(100% - 3rem, var(--container-max));
+        height: 100%;
+        margin-inline: auto;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 2rem;
+      }
+
+      .brand-link {
+        justify-self: start;
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color var(--transition-fast);
+      }
+
+      .brand-link:hover {
+        color: var(--accent);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 1.75rem;
+      }
+
+      .nav-link {
+        position: relative;
+        padding: 0.5rem 0;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--ink-secondary);
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color var(--transition-fast);
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 2px;
+        background: var(--accent);
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 220ms var(--ease-out);
+      }
+
+      .nav-link:hover {
+        color: var(--ink);
+      }
+
+      .nav-link.is-active {
+        color: var(--accent-deep);
+        font-weight: 600;
+      }
+
+      .nav-link.is-active::after {
+        transform: scaleX(1);
+      }
+
+      .header-actions {
+        justify-self: end;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .header-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 38px;
+        padding: 0 1rem;
+        border-radius: var(--radius-sm);
+        background: var(--accent-deep);
+        color: #ffffff;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color var(--transition-fast), transform var(--transition-fast);
+      }
+
+      .header-cta:hover {
+        background: var(--accent);
+      }
+
+      .header-cta:active {
+        transform: scale(0.98);
+      }
+
+      .menu-toggle {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius-sm);
+        background: var(--surface);
+        color: var(--ink);
+        cursor: pointer;
+        transition: background-color var(--transition-fast), border-color var(--transition-fast);
+      }
+
+      .menu-toggle:hover {
+        background: var(--surface-tint);
+        border-color: var(--accent);
+      }
+
+      .menu-icon-close {
+        display: none;
+      }
+
+      .menu-toggle[aria-expanded="true"] .menu-icon-open {
+        display: none;
+      }
+
+      .menu-toggle[aria-expanded="true"] .menu-icon-close {
+        display: block;
+      }
+
+      /* ============================================================================
+         SPLIT EDITORIAL HERO (#about)
+         ============================================================================ */
+      .hero-section {
+        border-top: 0;
+        padding-block: 5.5rem 5rem;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+        align-items: center;
+        gap: clamp(2.5rem, 5vw, 4.5rem);
+      }
+
+      .section-label {
+        margin: 0 0 1rem;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--accent);
+        letter-spacing: 0.01em;
+      }
+
+      .hero-title {
+        margin: 0 0 1.25rem;
+        font-family: var(--font-display);
+        font-size: clamp(2.65rem, 5vw, 4.1rem);
+        font-weight: 600;
+        line-height: 1.06;
+        letter-spacing: -0.035em;
+        color: var(--ink);
+        text-wrap: balance;
+      }
+
+      .hero-intro {
+        margin: 0 0 2rem;
+        font-size: 1.08rem;
+        line-height: 1.7;
+        color: var(--ink-secondary);
+        max-width: 54ch;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.85rem;
+      }
+
+      .hero-visual {
+        width: 100%;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--line);
+        overflow: hidden;
+        background: var(--surface-tint);
+      }
+
+      .hero-visual.is-shape-square {
+        border-radius: 0;
+      }
+
+      .hero-visual.is-shape-circle {
+        width: min(100%, 340px);
+        aspect-ratio: 1 / 1;
+        border-radius: 50%;
+        justify-self: center;
+      }
+
+      .hero-artwork {
+        width: 100%;
+        height: auto;
+      }
+
+      .hero-photo {
+        display: block;
+        width: 100%;
+        aspect-ratio: 420 / 340;
+        object-fit: cover;
+        object-position: 50% 20%;
+      }
+
+      .hero-visual.is-shape-circle .hero-photo {
+        height: 100%;
+        aspect-ratio: 1 / 1;
+      }
+
+      /* ============================================================================
+         BUTTONS
+         ============================================================================ */
+      .btn-primary,
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0.65rem 1.35rem;
+        border-radius: var(--radius-sm);
+        font-size: 0.92rem;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        cursor: pointer;
+        transition:
+          background-color var(--transition-fast),
+          border-color var(--transition-fast),
+          color var(--transition-fast),
+          transform var(--transition-fast);
+      }
+
+      .btn-primary {
+        border: 1px solid var(--accent-deep);
+        background: var(--accent-deep);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+
+      .btn-primary:active {
+        transform: scale(0.985);
+      }
+
+      .btn-secondary {
+        border: 1px solid var(--line-strong);
+        background: var(--surface);
+        color: var(--ink);
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--accent);
+        color: var(--accent-deep);
+        background: var(--surface-tint);
+      }
+
+      .btn-full {
+        width: 100%;
+      }
+
+      /* ============================================================================
+         SKILLS GRID & 5-SECOND ROTATING SHOWCASE STAGE
+         ============================================================================ */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+
+      .skill-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        padding: 1.6rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        transition: border-color var(--transition-fast), transform var(--transition-fast);
+      }
+
+      .skill-card:hover {
+        border-color: var(--line-strong);
+        transform: translateY(-2px);
+      }
+
+      .skill-card-head {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+      }
+
+      .skill-icon-box {
+        width: 44px;
+        height: 44px;
+        border-radius: var(--radius-sm);
+        background: var(--surface-tint);
+        border: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--accent-deep);
+        flex-shrink: 0;
+        overflow: hidden;
+      }
+
+      .skill-icon-box img {
+        width: 26px;
+        height: 26px;
+        object-fit: contain;
+      }
+
+      .skill-icon-box svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .card-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.06rem;
+        font-weight: 600;
+        line-height: 1.3;
+        letter-spacing: -0.015em;
+        color: var(--ink);
+      }
+
+      .card-meta {
+        margin: 0.2rem 0 0;
+        font-size: 0.82rem;
+        color: var(--ink-muted);
+      }
+
+      .card-body {
+        margin: 0;
+        font-size: 0.94rem;
+        line-height: 1.6;
+        color: var(--ink-secondary);
+      }
+
+      /* Centered rotating single-logo showcase */
+      .skill-showcase {
+        margin: 2.25rem auto 0;
+        max-width: 460px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+      }
+
+      .skill-showcase-stage {
+        min-height: 184px;
+        padding: 2.25rem 2rem 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        text-align: center;
+        transition: opacity var(--transition-fade), transform var(--transition-fade);
+      }
+
+      .skill-showcase-stage.is-fading {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+
+      .skill-showcase-logo {
+        width: 68px;
+        height: 68px;
+        border-radius: var(--radius-md);
+        background: var(--surface-tint);
+        border: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--accent-deep);
+      }
+
+      .skill-showcase-logo img {
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+      }
+
+      .skill-showcase-logo svg {
+        width: 34px;
+        height: 34px;
+      }
+
+      .skill-showcase-name {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--ink);
+        letter-spacing: -0.01em;
+      }
+
+      .skill-showcase-progress {
+        height: 2px;
+        width: 100%;
+        background: var(--surface-tint);
+        overflow: hidden;
+      }
+
+      .skill-showcase-bar {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: var(--accent);
+        transform-origin: left center;
+        transform: scaleX(0);
+      }
+
+      .skill-showcase-bar.is-running {
+        animation: showcase-progress 5000ms linear forwards;
+      }
+
+      @keyframes showcase-progress {
+        from {
+          transform: scaleX(0);
+        }
+        to {
+          transform: scaleX(1);
+        }
+      }
+
+      /* ============================================================================
+         PROJECTS BENTO GRID (FEATURED FIRST + 2 BALANCED CARDS)
+         ============================================================================ */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+      }
+
+      .project-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        transition: border-color var(--transition-fast), transform var(--transition-fast);
+      }
+
+      .project-card:hover {
+        border-color: var(--line-strong);
+        transform: translateY(-2px);
+      }
+
+      .project-card.is-featured {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        align-items: stretch;
+      }
+
+      .project-preview {
+        position: relative;
+        background: var(--surface-tint);
+        border-bottom: 1px solid var(--line);
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .project-card.is-featured .project-preview {
+        aspect-ratio: auto;
+        min-height: 260px;
+        border-bottom: 0;
+        border-right: 1px solid var(--line);
+      }
+
+      .project-preview svg {
+        width: 100%;
+        height: 100%;
+      }
+
+      .project-preview-img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .project-content {
+        padding: 1.75rem;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+
+      .project-card.is-featured .project-content {
+        padding: 2.25rem;
+        justify-content: center;
+      }
+
+      .project-index {
+        margin: 0 0 0.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .project-title {
+        font-size: 1.2rem;
+      }
+
+      .project-card.is-featured .project-title {
+        font-size: 1.45rem;
+      }
+
+      .project-description {
+        margin: 0.65rem 0 1.25rem;
+      }
+
+      .project-tech {
+        margin: auto 0 1.25rem;
+        font-size: 0.84rem;
+        font-weight: 500;
+        color: var(--ink-muted);
+        line-height: 1.5;
+      }
+
+      .meta-separator {
+        margin: 0 0.35rem;
+        color: var(--line-strong);
+      }
+
+      .card-link-row {
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+      }
+
+      .card-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--accent-deep);
+        text-decoration: none;
+        border-bottom: 1px solid rgba(40, 105, 77, 0.35);
+        padding-bottom: 2px;
+        transition: color var(--transition-fast), border-color var(--transition-fast);
+      }
+
+      .card-link:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+
+      .card-link-disabled {
+        font-size: 0.86rem;
+        font-weight: 500;
+        color: var(--ink-muted);
+      }
+
+      /* ============================================================================
+         CERTIFICATES EDITORIAL LEDGER
+         ============================================================================ */
+      .certificates-ledger {
+        margin-top: -1rem;
+      }
+
+      .certificate-row {
+        display: grid;
+        grid-template-columns: 52px minmax(0, 1.5fr) minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 1.5rem;
+        padding: 1.5rem 0.5rem;
+        border-bottom: 1px solid var(--line);
+        transition: background-color var(--transition-fast);
+      }
+
+      .certificate-row:hover {
+        background: rgba(238, 243, 239, 0.6);
+      }
+
+      .certificate-num {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .certificate-meta {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--ink-secondary);
+      }
+
+      .certificate-desc {
+        margin: 0.3rem 0 0;
+        font-size: 0.88rem;
+        color: var(--ink-muted);
+        line-height: 1.5;
+      }
+
+      .certificate-action {
+        justify-self: end;
+        white-space: nowrap;
+      }
+
+      /* ============================================================================
+         CONTACT SECTION (EXECUTIVE SPLIT CARD)
+         ============================================================================ */
+      .contact-section {
+        background: var(--band-sage);
+        border-top: 1px solid var(--line);
+        padding: 5rem 0 7.5rem;
+        scroll-margin-top: var(--header-height);
+      }
+
+      .contact-card {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        overflow: hidden;
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(28, 75, 55, 0.14);
+        box-shadow: 0 24px 60px rgba(23, 33, 29, 0.09);
+      }
+
+      .contact-intro,
+      .contact-info-panel {
+        padding: clamp(2rem, 3.6vw, 3rem);
+      }
+
+      .contact-intro {
+        background: var(--accent-deep);
+        color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .contact-eyebrow {
+        margin: 0 0 0.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--gold);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .contact-heading {
+        margin: 0 0 0.75rem;
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 3.4vw, 2.5rem);
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        color: #ffffff;
+      }
+
+      .contact-intro-note {
+        margin: 0 0 2rem;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.84);
+        max-width: 38ch;
+      }
+
+      .contact-details {
+        margin: 0;
+        display: grid;
+        gap: 1rem;
+      }
+
+      .contact-detail-row {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+      }
+
+      .contact-link-icon {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+        place-items: center;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: var(--gold);
+      }
+
+      .contact-link-icon svg {
+        width: 19px;
+        height: 19px;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.75;
+      }
+
+      .contact-detail-text {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+
+      .contact-detail-row dt {
+        font-size: 0.74rem;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.72);
+        line-height: 1.25;
+      }
+
+      .contact-detail-row dd {
+        margin: 0.1rem 0 0;
+        font-size: 0.94rem;
+        font-weight: 500;
+        color: #ffffff;
+        overflow-wrap: anywhere;
+      }
+
+      .contact-detail-link {
+        color: #ffffff;
+        text-decoration: none;
+      }
+
+      .contact-detail-link:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+
+      .contact-info-panel {
+        background: var(--surface);
+        color: var(--ink);
+      }
+
+      .contact-info-title {
+        margin: 0 0 1.5rem;
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        color: var(--ink);
+      }
+
+      .contact-form {
+        display: grid;
+        gap: 1.1rem;
+      }
+
+      .form-row-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .form-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+
+      .field-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .field-input {
+        width: 100%;
+        min-height: 44px;
+        padding: 0.65rem 0.85rem;
+        border: 1px solid var(--input-border);
+        border-radius: var(--radius-sm);
+        background: var(--input-bg);
+        color: var(--ink);
+        font-size: 0.94rem;
+        transition: border-color var(--transition-fast), background-color var(--transition-fast);
+      }
+
+      .field-input::placeholder {
+        color: #707f76;
+      }
+
+      .field-input:hover {
+        border-color: #aebdb3;
+      }
+
+      .field-input:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+        border-color: var(--accent);
+        background: #ffffff;
+      }
+
+      .field-input.is-invalid {
+        border-color: var(--danger);
+      }
+
+      .field-textarea {
+        min-height: 120px;
+        resize: vertical;
+        line-height: 1.55;
+      }
+
+      .field-error {
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--danger);
+      }
+
+      .field-error:empty {
+        display: none;
+      }
+
+      .form-actions {
+        padding-top: 0.25rem;
+      }
+
+      .form-feedback {
+        margin: 0;
+        padding: 0.85rem 1rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--line-strong);
+        background: var(--surface-tint);
+        color: var(--ink);
+        font-size: 0.88rem;
+        line-height: 1.5;
+      }
+
+      .form-feedback a {
+        color: var(--accent-deep);
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+
+      /* ============================================================================
+         QUIET FOOTER
+         ============================================================================ */
+      .site-footer {
+        background: var(--paper);
+        border-top: 1px solid var(--line);
+        padding: 1.75rem 0 2.5rem;
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .footer-name {
+        font-family: var(--font-display);
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--ink-secondary);
+      }
+
+      .footer-top-link {
+        font-size: 0.86rem;
+        font-weight: 500;
+        color: var(--accent-deep);
+        text-decoration: none;
+      }
+
+      .footer-top-link:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+
+      /* ============================================================================
+         FIXED ADMIN PROFILE BUTTON
+         ============================================================================ */
+      .admin-fab {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        z-index: 1050;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: 2px solid var(--paper);
+        background: var(--accent-deep);
+        color: #ffffff;
+        box-shadow: 0 6px 20px rgba(23, 33, 29, 0.22);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition:
+          transform var(--transition-fast),
+          border-color var(--transition-fast),
+          box-shadow var(--transition-fast),
+          background-color var(--transition-fast);
+      }
+
+      .admin-fab:hover {
+        transform: scale(1.08);
+        background: var(--accent);
+        border-color: var(--gold);
+        box-shadow: 0 0 0 3px rgba(255, 207, 102, 0.28), 0 8px 22px rgba(28, 75, 55, 0.34);
+      }
+
+      .admin-fab:active {
+        transform: scale(0.94);
+        border-color: var(--gold);
+        box-shadow: 0 2px 10px rgba(23, 33, 29, 0.25);
+      }
+
+      .admin-fab:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 3px;
+      }
+
+      /* ============================================================================
+         ADMIN LOGIN MODAL (<dialog>)
+         ============================================================================ */
+      .admin-dialog {
+        margin: auto;
+        padding: 0;
+        width: min(400px, calc(100vw - 32px));
+        background: transparent;
+        border: none;
+        color: var(--ink);
+      }
+
+      .admin-dialog::backdrop {
+        background: rgba(23, 33, 29, 0.5);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+      }
+
+      .admin-modal-panel {
+        background: var(--surface);
+        border: 1px solid var(--line-strong);
+        border-radius: 14px;
+        padding: 1.75rem;
+        box-shadow: 0 24px 56px rgba(23, 33, 29, 0.22);
+      }
+
+      .admin-modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .admin-modal-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        font-weight: 600;
+        color: var(--ink);
+        letter-spacing: -0.02em;
+      }
+
+      .modal-close-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--line);
+        background: var(--paper);
+        color: var(--ink-secondary);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+      }
+
+      .modal-close-btn:hover {
+        background: var(--surface-tint);
+        color: var(--ink);
+        border-color: var(--line-strong);
+      }
+
+      .admin-form {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .admin-demo-note {
+        margin: -0.35rem 0 0;
+        font-size: 0.82rem;
+        color: var(--ink-muted);
+      }
+
+      .admin-links-row {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: -0.35rem;
+      }
+
+      .admin-forgot-link {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--accent-deep);
+        text-decoration: none;
+      }
+
+      .admin-forgot-link:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+
+      .admin-notice {
+        margin: 0;
+        padding: 0.75rem 0.9rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--line);
+        background: var(--surface-tint);
+        color: var(--ink);
+        font-size: 0.86rem;
+        line-height: 1.45;
+      }
+
+      /* ============================================================================
+         RESPONSIVE BREAKPOINTS
+         ============================================================================ */
+      @media (max-width: 960px) {
+        .header-inner {
+          grid-template-columns: auto 1fr auto;
+          gap: 1.25rem;
+        }
+
+        .nav-links {
+          justify-content: center;
+          gap: 1.15rem;
+        }
+
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 2.5rem;
+        }
+
+        .hero-visual {
+          max-width: 460px;
+        }
+
+        .skills-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .project-card.is-featured {
+          grid-template-columns: 1fr;
+        }
+
+        .project-card.is-featured .project-preview {
+          aspect-ratio: 16 / 9;
+          min-height: 0;
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .certificate-row {
+          grid-template-columns: 40px minmax(0, 1fr) auto;
+          gap: 0.75rem 1.25rem;
+        }
+
+        .certificate-meta {
+          grid-column: 2 / -1;
+        }
+
+        .certificate-action {
+          grid-row: 1;
+          grid-column: 3;
+        }
+
+        .contact-card {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        :root {
+          --header-height: 64px;
+        }
+
+        .container,
+        .header-inner {
+          width: min(100% - 2rem, var(--container-max));
+        }
+
+        .header-inner {
+          grid-template-columns: 1fr auto;
+        }
+
+        .header-cta {
+          display: none;
+        }
+
+        .menu-toggle {
+          display: inline-flex;
+        }
+
+        .nav-links {
+          display: none;
+          position: absolute;
+          top: var(--header-height);
+          left: 0;
+          right: 0;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0;
+          padding: 0.5rem 1rem 1rem;
+          background: var(--paper);
+          border-bottom: 1px solid var(--line);
+          box-shadow: 0 14px 30px rgba(23, 33, 29, 0.08);
+        }
+
+        .nav-links.is-open {
+          display: flex;
+        }
+
+        .nav-link {
+          padding: 0.8rem 0.25rem;
+          font-size: 0.96rem;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .nav-link:last-child {
+          border-bottom: 0;
+        }
+
+        .nav-link::after {
+          display: none;
+        }
+
+        .section {
+          padding-block: 3.75rem;
+        }
+
+        .hero-section {
+          padding-block: 3.5rem 3.5rem;
+        }
+
+        .section-header-split {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.65rem;
+          margin-bottom: 2rem;
+        }
+
+        .section-subtitle {
+          text-align: left;
+        }
+
+        .skills-grid,
+        .projects-grid,
+        .form-row-2 {
+          grid-template-columns: 1fr;
+        }
+
+        .certificate-row {
+          grid-template-columns: 1fr;
+          gap: 0.45rem;
+          padding: 1.25rem 0;
+        }
+
+        .certificate-meta,
+        .certificate-action {
+          grid-column: 1;
+          grid-row: auto;
+          justify-self: start;
+        }
+
+        .contact-section {
+          padding: 3.5rem 0 7.5rem;
+        }
+
+        .site-footer {
+          padding-bottom: 5.5rem;
+        }
+
+        .admin-fab {
+          right: 16px;
+          bottom: 16px;
+          width: 46px;
+          height: 46px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+        }
+
+        .skill-showcase-stage.is-fading {
+          transform: none;
+        }
+
+        .skill-showcase-bar.is-running {
+          animation: none;
+          transform: scaleX(1);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#about">Skip to content</a>
+
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <a class="brand-link" href="#about" id="brand-name">[Your Name]</a>
+
+        <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
+          <a class="nav-link is-active" href="#about" data-section="about" aria-current="true">About Me</a>
+          <a class="nav-link" href="#skills" data-section="skills">Skills</a>
+          <a class="nav-link" href="#projects" data-section="projects">Projects</a>
+          <a class="nav-link" href="#certificates" data-section="certificates">Certificates</a>
+          <a class="nav-link" href="#contact" data-section="contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="header-cta" href="#contact">Get in touch</a>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+            aria-label="Toggle navigation menu"
+          >
+            <svg
+              class="menu-icon menu-icon-open"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+            <svg
+              class="menu-icon menu-icon-close"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section hero-section" id="about" aria-labelledby="about-heading">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="section-label" id="about-label">About Me</p>
+            <h1 class="hero-title" id="about-heading">[Your Name]</h1>
+            <p class="hero-intro" id="about-intro">[About You]</p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="#projects">View Projects</a>
+              <a class="btn-secondary" href="#contact">Contact Me</a>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <svg class="hero-artwork" viewBox="0 0 420 340" fill="none">
+              <defs>
+                <linearGradient id="hero-tint" x1="0" y1="0" x2="420" y2="340" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#f2f6f3" />
+                  <stop offset="100%" stop-color="#e3ece6" />
+                </linearGradient>
+                <pattern id="hero-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="1.2" fill="#28694d" fill-opacity="0.16" />
+                </pattern>
+              </defs>
+              <rect width="420" height="340" rx="14" fill="url(#hero-tint)" />
+              <rect width="420" height="340" rx="14" fill="url(#hero-dots)" />
+              <line x1="48" y1="292" x2="372" y2="48" stroke="#28694d" stroke-opacity="0.14" stroke-width="1" />
+              <circle cx="210" cy="170" r="106" stroke="#28694d" stroke-opacity="0.18" stroke-width="1" />
+              <circle cx="210" cy="170" r="70" stroke="#28694d" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4 6" />
+              <rect x="138" y="98" width="144" height="144" rx="16" fill="#ffffff" fill-opacity="0.88" stroke="#c8d6cd" stroke-width="1" />
+              <rect x="164" y="128" width="92" height="8" rx="4" fill="#1c4b37" />
+              <rect x="164" y="148" width="68" height="6" rx="3" fill="#28694d" fill-opacity="0.45" />
+              <rect x="164" y="166" width="84" height="6" rx="3" fill="#c3d0c8" />
+              <rect x="164" y="182" width="58" height="6" rx="3" fill="#c3d0c8" />
+              <circle cx="176" cy="212" r="10" fill="#eaf1ee" stroke="#28694d" stroke-opacity="0.35" stroke-width="1" />
+              <rect x="196" y="206" width="52" height="12" rx="6" fill="#ffcf66" fill-opacity="0.85" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="skills" aria-labelledby="skills-heading">
+        <div class="container">
+          <div class="section-header-split">
+            <div>
+              <p class="section-index">01</p>
+              <h2 class="section-heading" id="skills-heading">Skills</h2>
+            </div>
+            <p class="section-subtitle" id="skills-note">[Skills and logos]</p>
+          </div>
+
+          <div class="skills-grid" id="skills-grid"></div>
+
+          <div
+            class="skill-showcase"
+            id="skill-showcase"
+            aria-label="Rotating skill logo display"
+          >
+            <div class="skill-showcase-stage" id="skill-showcase-stage">
+              <div class="skill-showcase-logo" id="skill-showcase-logo" aria-hidden="true"></div>
+              <p class="skill-showcase-name" id="skill-showcase-name" aria-live="off"></p>
+            </div>
+            <div class="skill-showcase-progress" aria-hidden="true">
+              <span class="skill-showcase-bar" id="skill-showcase-bar"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-tinted" id="projects" aria-labelledby="projects-heading">
+        <div class="container">
+          <div class="section-header-split">
+            <div>
+              <p class="section-index">02</p>
+              <h2 class="section-heading" id="projects-heading">Projects</h2>
+            </div>
+            <p class="section-subtitle">Selected builds, coursework, and technical explorations.</p>
+          </div>
+
+          <div class="projects-grid" id="projects-grid"></div>
+        </div>
+      </section>
+
+      <section class="section" id="certificates" aria-labelledby="certificates-heading">
+        <div class="container">
+          <div class="section-header-split">
+            <div>
+              <p class="section-index">03</p>
+              <h2 class="section-heading" id="certificates-heading">Certificates</h2>
+            </div>
+            <p class="section-subtitle">Verified credentials and continuous technical learning.</p>
+          </div>
+
+          <div class="certificates-ledger" id="certificates-grid"></div>
+        </div>
+      </section>
+
+      <section class="contact-section" id="contact" aria-labelledby="contact-heading">
+        <div class="container">
+          <div class="contact-card">
+            <div class="contact-intro">
+              <p class="contact-eyebrow">04</p>
+              <h2 class="contact-heading" id="contact-heading">Contact</h2>
+              <p class="contact-intro-note">Reach out directly using the details below, or prepare a draft message with the form.</p>
+              <dl class="contact-details" id="contact-details"></dl>
+            </div>
+
+            <div class="contact-info-panel">
+              <h3 class="contact-info-title">Send a message</h3>
+              <form class="contact-form" id="contact-form" novalidate>
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label class="field-label" for="contact-name">Name</label>
+                    <input
+                      class="field-input"
+                      type="text"
+                      id="contact-name"
+                      name="name"
+                      autocomplete="name"
+                      placeholder="Your name"
+                      required
+                    />
+                    <span class="field-error" id="error-name" role="alert"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label class="field-label" for="contact-email">Email</label>
+                    <input
+                      class="field-input"
+                      type="email"
+                      id="contact-email"
+                      name="email"
+                      autocomplete="email"
+                      placeholder="you@example.com"
+                      required
+                    />
+                    <span class="field-error" id="error-email" role="alert"></span>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label class="field-label" for="contact-subject">Subject</label>
+                  <input
+                    class="field-input"
+                    type="text"
+                    id="contact-subject"
+                    name="subject"
+                    placeholder="Message subject"
+                    required
+                  />
+                  <span class="field-error" id="error-subject" role="alert"></span>
+                </div>
+
+                <div class="form-field">
+                  <label class="field-label" for="contact-description">Description</label>
+                  <textarea
+                    class="field-input field-textarea"
+                    id="contact-description"
+                    name="description"
+                    rows="4"
+                    placeholder="Write your message here"
+                    required
+                  ></textarea>
+                  <span class="field-error" id="error-description" role="alert"></span>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn-primary btn-full" id="contact-submit">Submit</button>
+                </div>
+
+                <p class="form-feedback" id="contact-feedback" role="status" aria-live="polite" hidden></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span class="footer-name" id="footer-name">[Your Name]</span>
+        <a class="footer-top-link" href="#about">Back to top</a>
+      </div>
+    </footer>
+
+    <button
+      type="button"
+      class="admin-fab"
+      id="admin-trigger"
+      aria-label="Open admin login window"
+      aria-haspopup="dialog"
+      aria-controls="admin-modal"
+    >
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.85"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="8" r="4"></circle>
+        <path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path>
+      </svg>
+    </button>
+
+    <dialog class="admin-dialog" id="admin-modal" aria-labelledby="admin-modal-title">
+      <div class="admin-modal-panel">
+        <div class="admin-modal-header">
+          <h2 class="admin-modal-title" id="admin-modal-title">Admin Login</h2>
+          <button
+            type="button"
+            class="modal-close-btn"
+            id="admin-close"
+            aria-label="Close admin login window"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <form class="admin-form" id="admin-form" novalidate>
+          <p class="admin-demo-note">Protected by Supabase</p>
+          <div class="form-field">
+            <label class="field-label" for="admin-email">Email</label>
+            <input
+              class="field-input"
+              type="email"
+              id="admin-email"
+              name="email"
+              value="riazbalochr678@gmail.com"
+              autocomplete="username"
+            />
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="admin-password">Password</label>
+            <input
+              class="field-input"
+              type="password"
+              id="admin-password"
+              name="password"
+              autocomplete="current-password"
+              placeholder="Enter password"
+              required
+            />
+            <span class="field-error" id="admin-password-error" role="alert"></span>
+          </div>
+
+          <div class="admin-links-row">
+            <a href="#forgot-password" class="admin-forgot-link" id="admin-forgot-link">
+              Forgot password?
+            </a>
+          </div>
+
+          <button type="submit" class="btn-primary btn-full" id="admin-submit">
+            Admin Login
+          </button>
+
+          <p class="admin-notice" id="admin-notice" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="config.js"></script>
+    <script>
+(() => {
+  // src/data.js
+  var PORTFOLIO_DATA = {
+    // 1. ABOUT ME SECTION
+    profile: {
+      name: "[Your Name]",
+      about: "[About You]"
+    },
+    // 2. SKILLS SECTION
+    // Add, remove, or reorder items inside this array.
+    // The centered showcase below the cards displays one logo at a time for 5 seconds.
+    skills: [
+      {
+        name: "[Skills and logos] \u2014 Skill 1",
+        shortName: "[Skills and logos]",
+        category: "Category",
+        description: "Replace with your skill name, category, and logo.",
+        logoImage: "",
+        logoKey: "code"
+      },
+      {
+        name: "[Skills and logos] \u2014 Skill 2",
+        shortName: "[Skills and logos]",
+        category: "Category",
+        description: "Replace with your skill name, category, and logo.",
+        logoImage: "",
+        logoKey: "layers"
+      },
+      {
+        name: "[Skills and logos] \u2014 Skill 3",
+        shortName: "[Skills and logos]",
+        category: "Category",
+        description: "Replace with your skill name, category, and logo.",
+        logoImage: "",
+        logoKey: "terminal"
+      }
+    ],
+    // Subtitle shown under the Skills heading
+    skillsNote: "[Skills and logos]",
+    // 3. PROJECTS SECTION
+    // Add, remove, or reorder project cards here.
+    // technologies is an array of short technology names.
+    projects: [
+      {
+        title: "[Projects] \u2014 Project Title 1",
+        description: "Replace with a concise summary of what this project does.",
+        technologies: ["Tech 1", "Tech 2", "Tech 3"],
+        linkLabel: "View Project",
+        linkUrl: ""
+      },
+      {
+        title: "[Projects] \u2014 Project Title 2",
+        description: "Replace with a concise summary of what this project does.",
+        technologies: ["Tech 1", "Tech 2"],
+        linkLabel: "View Project",
+        linkUrl: ""
+      },
+      {
+        title: "[Projects] \u2014 Project Title 3",
+        description: "Replace with a concise summary of what this project does.",
+        technologies: ["Tech 1", "Tech 2", "Tech 3"],
+        linkLabel: "View Project",
+        linkUrl: ""
+      }
+    ],
+    // 4. CERTIFICATES SECTION
+    // Add, remove, or reorder certificate cards here.
+    certificates: [
+      {
+        title: "[Certificates] \u2014 Certificate Title 1",
+        issuer: "Issuer Name",
+        date: "Date",
+        linkLabel: "View Certificate",
+        linkUrl: ""
+      },
+      {
+        title: "[Certificates] \u2014 Certificate Title 2",
+        issuer: "Issuer Name",
+        date: "Date",
+        linkLabel: "View Certificate",
+        linkUrl: ""
+      },
+      {
+        title: "[Certificates] \u2014 Certificate Title 3",
+        issuer: "Issuer Name",
+        date: "Date",
+        linkLabel: "View Certificate",
+        linkUrl: ""
+      }
+    ],
+    // 5. CONTACT SECTION
+    // publicEmail is also used as the recipient when the contact form opens the visitor's email app.
+    contact: {
+      phone: "[Phone]",
+      publicEmail: "[Public Email]",
+      location: "[Location]",
+      githubLabel: "[GitHub]",
+      githubUrl: "",
+      linkedinLabel: "[LinkedIn]",
+      linkedinUrl: ""
+    },
+    // ADMIN LOGIN MODAL (design-only — no authentication, never store a password here)
+    admin: {
+      prefilledEmail: "riazbalochr678@gmail.com"
+    }
+  };
+
+  // src/portfolio-logic.js
+  var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  function isValidEmail(value) {
+    return EMAIL_PATTERN.test(String(value ?? "").trim());
+  }
+  function validateContactForm(values) {
+    const name = String(values?.name ?? "").trim();
+    const email = String(values?.email ?? "").trim();
+    const subject = String(values?.subject ?? "").trim();
+    const description = String(values?.description ?? "").trim();
+    const errors = {};
+    if (!name) {
+      errors.name = "Name is required.";
+    }
+    if (!email) {
+      errors.email = "Email is required.";
+    } else if (!isValidEmail(email)) {
+      errors.email = "Please enter a valid email address.";
+    }
+    if (!subject) {
+      errors.subject = "Subject is required.";
+    }
+    if (!description) {
+      errors.description = "Description is required.";
+    }
+    return {
+      valid: Object.keys(errors).length === 0,
+      errors
+    };
+  }
+  function buildMailtoUrl(recipient, values) {
+    const to = String(recipient ?? "").trim();
+    const name = String(values?.name ?? "").trim();
+    const email = String(values?.email ?? "").trim();
+    const subject = String(values?.subject ?? "").trim();
+    const description = String(values?.description ?? "").trim();
+    const body = [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      "",
+      description
+    ].join("\n");
+    const query = new URLSearchParams({
+      subject,
+      body
+    });
+    return `mailto:${encodeURIComponent(to)}?${query.toString().replace(/\+/g, "%20")}`;
+  }
+  function validateAdminLoginAttempt(password) {
+    if (!String(password ?? "").trim()) {
+      return {
+        ok: false,
+        error: "Please enter a password."
+      };
+    }
+    return {
+      ok: true,
+      message: "Admin login is not available yet."
+    };
+  }
+  function getNextShowcaseIndex(currentIndex, total) {
+    if (!Number.isFinite(total) || total <= 0) {
+      return 0;
+    }
+    const safeCurrent = Number.isFinite(currentIndex) ? Math.floor(currentIndex) : 0;
+    return (safeCurrent % total + total + 1) % total;
+  }
+  function sanitizeHref(rawUrl) {
+    const value = String(rawUrl ?? "").trim();
+    if (!value) {
+      return "";
+    }
+    if (value.startsWith("https://") || value.startsWith("http://") || value.startsWith("mailto:") || value.startsWith("tel:") || value.startsWith("./") || value.startsWith("/") || value.startsWith("#")) {
+      return value;
+    }
+    return "";
+  }
+
+  // src/admin-logic.js
+  var MAX_IMAGE_BYTES = 2 * 1024 * 1024;
+  var DEFAULT_PHOTO_ADJUST = Object.freeze({
+    zoom: 100,
+    posX: 50,
+    posY: 20,
+    fit: "cover",
+    shape: "rounded"
+  });
+  var ALLOWED_PHOTO_FITS = ["cover", "contain"];
+  var ALLOWED_PHOTO_SHAPES = ["rounded", "square", "circle"];
+  function normalizePhotoAdjust(raw) {
+    const src = raw && typeof raw === "object" ? raw : {};
+    const clampInt = (val, min, max, fallback) => {
+      const num = Number(val);
+      if (!Number.isFinite(num)) return fallback;
+      return Math.round(Math.min(max, Math.max(min, num)));
+    };
+    const fit = ALLOWED_PHOTO_FITS.includes(src.fit) ? src.fit : DEFAULT_PHOTO_ADJUST.fit;
+    const shape = ALLOWED_PHOTO_SHAPES.includes(src.shape) ? src.shape : DEFAULT_PHOTO_ADJUST.shape;
+    return {
+      zoom: clampInt(src.zoom, 100, 250, DEFAULT_PHOTO_ADJUST.zoom),
+      posX: clampInt(src.posX, 0, 100, DEFAULT_PHOTO_ADJUST.posX),
+      posY: clampInt(src.posY, 0, 100, DEFAULT_PHOTO_ADJUST.posY),
+      fit,
+      shape
+    };
+  }
+  function parseTechnologies(raw) {
+    if (Array.isArray(raw)) {
+      return raw.map((item) => String(item ?? "").trim()).filter(Boolean);
+    }
+    return String(raw ?? "").split(",").map((item) => item.trim()).filter(Boolean);
+  }
+  function sanitizeImageSrc(raw) {
+    const value = String(raw ?? "").trim();
+    if (!value) return "";
+    if (value.startsWith("data:image/jpeg;base64,") || value.startsWith("data:image/png;base64,") || value.startsWith("data:image/webp;base64,") || value.startsWith("https://") || value.startsWith("http://") || value.startsWith("./") || value.startsWith("/")) {
+      return value;
+    }
+    return "";
+  }
+  function normalizePortfolioData(raw) {
+    const src = raw && typeof raw === "object" ? raw : {};
+    const rawProfile = src.profile && typeof src.profile === "object" ? src.profile : {};
+    const rawAbout = src.aboutMe && typeof src.aboutMe === "object" ? src.aboutMe : {};
+    const skills = Array.isArray(src.skills) ? src.skills.map((item, index) => ({
+      id: String(item?.id ?? `skill-${index + 1}`),
+      name: String(item?.name ?? "").trim(),
+      category: String(item?.category ?? "").trim(),
+      description: String(item?.description ?? "").trim(),
+      image: sanitizeImageSrc(item?.image ?? ""),
+      logo: sanitizeImageSrc(item?.logo ?? item?.logoImage ?? ""),
+      logoKey: String(item?.logoKey ?? "code")
+    })) : [];
+    const projects = Array.isArray(src.projects) ? src.projects.map((item, index) => ({
+      id: String(item?.id ?? `project-${index + 1}`),
+      title: String(item?.title ?? "").trim(),
+      image: sanitizeImageSrc(item?.image ?? ""),
+      description: String(item?.description ?? "").trim(),
+      technologies: parseTechnologies(item?.technologies ?? []),
+      link: String(item?.link ?? item?.linkUrl ?? "").trim(),
+      linkLabel: String(item?.linkLabel ?? "View Project").trim() || "View Project"
+    })) : [];
+    const certificates = Array.isArray(src.certificates) ? src.certificates.map((item, index) => ({
+      id: String(item?.id ?? `cert-${index + 1}`),
+      title: String(item?.title ?? "").trim(),
+      issuer: String(item?.issuer ?? "").trim(),
+      date: String(item?.date ?? "").trim(),
+      description: String(item?.description ?? "").trim(),
+      link: String(item?.link ?? item?.linkUrl ?? "").trim(),
+      linkLabel: String(item?.linkLabel ?? "View Certificate").trim() || "View Certificate"
+    })) : [];
+    let contactOptions = [];
+    if (Array.isArray(src.contactOptions)) {
+      contactOptions = src.contactOptions.map((item, index) => ({
+        id: String(item?.id ?? `contact-${index + 1}`),
+        label: String(item?.label ?? "").trim(),
+        value: String(item?.value ?? "").trim(),
+        link: String(item?.link ?? "").trim()
+      }));
+    } else if (src.contact && typeof src.contact === "object") {
+      const c = src.contact;
+      const emailVal = String(c.publicEmail ?? "").trim();
+      contactOptions = [
+        { id: "contact-phone", label: "Phone", value: String(c.phone ?? "").trim(), link: "" },
+        {
+          id: "contact-email",
+          label: "Email",
+          value: emailVal,
+          link: emailVal.includes("@") ? `mailto:${emailVal}` : ""
+        },
+        { id: "contact-location", label: "Location", value: String(c.location ?? "").trim(), link: "" },
+        {
+          id: "contact-github",
+          label: "GitHub",
+          value: String(c.githubLabel ?? "").trim(),
+          link: String(c.githubUrl ?? "").trim()
+        },
+        {
+          id: "contact-linkedin",
+          label: "LinkedIn",
+          value: String(c.linkedinLabel ?? "").trim(),
+          link: String(c.linkedinUrl ?? "").trim()
+        }
+      ].filter((row) => row.value || row.link);
+    }
+    return {
+      profile: {
+        name: String(rawProfile.name ?? "[Your Name]"),
+        photo: sanitizeImageSrc(rawProfile.photo ?? ""),
+        photoAdjust: normalizePhotoAdjust(rawProfile.photoAdjust)
+      },
+      aboutMe: {
+        heading: String(rawAbout.heading ?? "About Me"),
+        description: String(rawAbout.description ?? rawProfile.about ?? "[About You]")
+      },
+      skills,
+      skillsNote: String(src.skillsNote ?? "[Skills and logos]"),
+      projects,
+      certificates,
+      contactOptions,
+      admin: {
+        prefilledEmail: String(src.admin?.prefilledEmail ?? "riazbalochr678@gmail.com")
+      }
+    };
+  }
+
+  // src/storage.js
+  var DB_NAME = "cs_portfolio_db";
+  var DB_VERSION = 1;
+  var STORE_NAME = "portfolio";
+  var CONTENT_KEY = "content";
+  var SESSION_KEY = "portfolio_admin_demo_session";
+  function openDatabase() {
+    return new Promise((resolve, reject) => {
+      if (typeof indexedDB === "undefined") {
+        reject(new Error("IndexedDB is not available in this browser."));
+        return;
+      }
+      const request = indexedDB.open(DB_NAME, DB_VERSION);
+      request.onupgradeneeded = () => {
+        const db = request.result;
+        if (!db.objectStoreNames.contains(STORE_NAME)) {
+          db.createObjectStore(STORE_NAME);
+        }
+      };
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error || new Error("Failed to open IndexedDB."));
+    });
+  }
+  async function loadPortfolioData() {
+    try {
+      const { data, error } = await db.from("portfolio").select("data").eq("id", 1).maybeSingle();
+      if (error) throw error;
+      return normalizePortfolioData(data ? data.data : PORTFOLIO_DATA);
+    } catch (err) {
+      console.error(err);
+      window.loadFailed = true;
+      return normalizePortfolioData(PORTFOLIO_DATA);
+    }
+  }
+  function setDemoAdminSession(active) {
+    try {
+      if (active) {
+        sessionStorage.setItem(SESSION_KEY, "1");
+      } else {
+        sessionStorage.removeItem(SESSION_KEY);
+      }
+    } catch {
+    }
+  }
+
+  // src/main.js
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  var ROTATION_INTERVAL_MS = 5e3;
+  var FADE_OUT_MS = 450;
+  var activeData = normalizePortfolioData(PORTFOLIO_DATA);
+  function padIndex(index) {
+    return String(index + 1).padStart(2, "0");
+  }
+  function createSvgIcon(logoKey) {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.65");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    const addEl = (tag, attrs) => {
+      const el = document.createElementNS(SVG_NS, tag);
+      for (const [key, value] of Object.entries(attrs)) {
+        el.setAttribute(key, String(value));
+      }
+      svg.appendChild(el);
+    };
+    switch (logoKey) {
+      case "code":
+        addEl("polyline", { points: "8 6 2 12 8 18" });
+        addEl("polyline", { points: "16 6 22 12 16 18" });
+        addEl("line", { x1: 14, y1: 4, x2: 10, y2: 20 });
+        break;
+      case "layers":
+        addEl("polygon", { points: "12 2 2 7 12 12 22 7 12 2" });
+        addEl("polyline", { points: "2 12 12 17 22 12" });
+        addEl("polyline", { points: "2 17 12 22 22 17" });
+        break;
+      case "terminal":
+        addEl("rect", { x: 3, y: 4, width: 18, height: 16, rx: 2 });
+        addEl("polyline", { points: "7 9 10 12 7 15" });
+        addEl("line", { x1: 12, y1: 15, x2: 17, y2: 15 });
+        break;
+      default:
+        addEl("rect", { x: 4, y: 4, width: 7, height: 7, rx: 1.5 });
+        addEl("rect", { x: 13, y: 4, width: 7, height: 7, rx: 1.5 });
+        addEl("rect", { x: 4, y: 13, width: 7, height: 7, rx: 1.5 });
+        addEl("rect", { x: 13, y: 13, width: 7, height: 7, rx: 1.5 });
+        break;
+    }
+    return svg;
+  }
+  function createProjectArtwork(index) {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 640 360");
+    svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("aria-hidden", "true");
+    const add = (tag, attrs) => {
+      const el = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        el.setAttribute(k, String(v));
+      }
+      svg.appendChild(el);
+    };
+    add("rect", { width: 640, height: 360, fill: "#eef3ef" });
+    for (let x = 64; x < 640; x += 64) {
+      add("line", { x1: x, y1: 0, x2: x, y2: 360, stroke: "#28694d", "stroke-opacity": 0.08, "stroke-width": 1 });
+    }
+    for (let y = 60; y < 360; y += 60) {
+      add("line", { x1: 0, y1: y, x2: 640, y2: y, stroke: "#28694d", "stroke-opacity": 0.08, "stroke-width": 1 });
+    }
+    const variant = index % 3;
+    if (variant === 0) {
+      add("rect", { x: 108, y: 74, width: 424, height: 212, rx: 14, fill: "#ffffff", stroke: "#c7d5cc", "stroke-width": 1.2 });
+      add("rect", { x: 136, y: 104, width: 120, height: 10, rx: 5, fill: "#1c4b37" });
+      add("rect", { x: 136, y: 128, width: 184, height: 8, rx: 4, fill: "#d2ddd6" });
+      add("rect", { x: 136, y: 158, width: 108, height: 96, rx: 10, fill: "#eaf1ee", stroke: "#c7d5cc", "stroke-width": 1 });
+      add("rect", { x: 264, y: 158, width: 108, height: 96, rx: 10, fill: "#f7f8f4", stroke: "#c7d5cc", "stroke-width": 1 });
+      add("rect", { x: 392, y: 158, width: 112, height: 96, rx: 10, fill: "#1c4b37" });
+      add("circle", { cx: 448, cy: 206, r: 18, stroke: "#ffcf66", "stroke-width": 2 });
+      add("circle", { cx: 190, cy: 206, r: 16, fill: "#28694d", "fill-opacity": 0.16 });
+      add("line", { x1: 288, y1: 196, x2: 348, y2: 196, stroke: "#28694d", "stroke-opacity": 0.45, "stroke-width": 3, "stroke-linecap": "round" });
+      add("line", { x1: 288, y1: 214, x2: 332, y2: 214, stroke: "#c7d5cc", "stroke-width": 3, "stroke-linecap": "round" });
+    } else if (variant === 1) {
+      add("circle", { cx: 320, cy: 180, r: 110, stroke: "#28694d", "stroke-opacity": 0.18, "stroke-width": 1 });
+      add("circle", { cx: 320, cy: 180, r: 68, stroke: "#28694d", "stroke-opacity": 0.3, "stroke-width": 1, "stroke-dasharray": "4 6" });
+      add("polygon", { points: "320,104 396,148 396,212 320,256 244,212 244,148", fill: "#ffffff", stroke: "#1c4b37", "stroke-opacity": 0.25, "stroke-width": 1.5 });
+      add("circle", { cx: 320, cy: 180, r: 16, fill: "#1c4b37" });
+      add("circle", { cx: 320, cy: 180, r: 6, fill: "#ffcf66" });
+    } else {
+      add("rect", { x: 132, y: 88, width: 376, height: 184, rx: 12, fill: "#1c4b37" });
+      add("circle", { cx: 164, cy: 118, r: 5, fill: "#ffcf66" });
+      add("circle", { cx: 184, cy: 118, r: 5, fill: "#ffffff", "fill-opacity": 0.35 });
+      add("circle", { cx: 204, cy: 118, r: 5, fill: "#ffffff", "fill-opacity": 0.35 });
+      add("line", { x1: 132, y1: 140, x2: 508, y2: 140, stroke: "#ffffff", "stroke-opacity": 0.12 });
+      add("rect", { x: 164, y: 166, width: 148, height: 8, rx: 4, fill: "#ffcf66", "fill-opacity": 0.85 });
+      add("rect", { x: 164, y: 190, width: 256, height: 7, rx: 3.5, fill: "#ffffff", "fill-opacity": 0.28 });
+      add("rect", { x: 164, y: 212, width: 210, height: 7, rx: 3.5, fill: "#ffffff", "fill-opacity": 0.2 });
+      add("rect", { x: 164, y: 234, width: 128, height: 7, rx: 3.5, fill: "#ffffff", "fill-opacity": 0.16 });
+    }
+    return svg;
+  }
+  function createArrowIcon() {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("width", "14");
+    svg.setAttribute("height", "14");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.85");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    const line = document.createElementNS(SVG_NS, "line");
+    line.setAttribute("x1", "7");
+    line.setAttribute("y1", "17");
+    line.setAttribute("x2", "17");
+    line.setAttribute("y2", "7");
+    const polyline = document.createElementNS(SVG_NS, "polyline");
+    polyline.setAttribute("points", "8 7 17 7 17 16");
+    svg.appendChild(line);
+    svg.appendChild(polyline);
+    return svg;
+  }
+  function inferContactIconKind(label) {
+    const lower = String(label ?? "").toLowerCase();
+    if (lower.includes("mail")) return "email";
+    if (lower.includes("phone") || lower.includes("call") || lower.includes("tel")) return "phone";
+    if (lower.includes("linkedin")) return "linkedin";
+    if (lower.includes("github")) return "github";
+    if (lower.includes("location") || lower.includes("city") || lower.includes("address")) return "location";
+    return "link";
+  }
+  function createContactIcon(kind) {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    const add = (tag, attrs) => {
+      const el = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        el.setAttribute(k, String(v));
+      }
+      svg.appendChild(el);
+    };
+    if (kind === "email") {
+      add("rect", { x: 3, y: 5, width: 18, height: 14, rx: 2 });
+      add("path", { d: "m3 7 9 6 9-6" });
+    } else if (kind === "linkedin") {
+      add("rect", { x: 3, y: 3, width: 18, height: 18, rx: 2 });
+      add("path", { d: "M8 10v7M8 7h.01M12 17v-4a2 2 0 0 1 4 0v4" });
+    } else if (kind === "github") {
+      add("path", {
+        d: "M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22"
+      });
+    } else if (kind === "phone") {
+      add("path", {
+        d: "M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"
+      });
+    } else if (kind === "location") {
+      add("path", { d: "M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" });
+      add("circle", { cx: 12, cy: 10, r: 2.5 });
+    } else {
+      add("path", { d: "M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" });
+      add("path", { d: "M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" });
+    }
+    return svg;
+  }
+  function renderSkillGraphic(container, skill, preferLogo) {
+    container.replaceChildren();
+    const primarySrc = preferLogo ? skill.logo || skill.image : skill.image || skill.logo;
+    const safeImageUrl = sanitizeImageSrc(primarySrc);
+    if (safeImageUrl) {
+      const img = document.createElement("img");
+      img.src = safeImageUrl;
+      img.alt = `${skill.name} ${preferLogo ? "logo" : "image"}`;
+      img.loading = "lazy";
+      img.referrerPolicy = "no-referrer";
+      img.addEventListener("error", () => {
+        container.replaceChildren(createSvgIcon(skill.logoKey));
+      });
+      container.appendChild(img);
+      return;
+    }
+    container.appendChild(createSvgIcon(skill.logoKey));
+  }
+  function getPublicEmailRecipient() {
+    const emailOption = activeData.contactOptions.find(
+      (opt) => opt.label.toLowerCase().includes("mail")
+    );
+    if (emailOption?.value) return emailOption.value;
+    return "[Public Email]";
+  }
+  function renderPortfolioContent() {
+    const brandName = document.getElementById("brand-name");
+    const footerName = document.getElementById("footer-name");
+    const aboutLabel = document.getElementById("about-label");
+    const aboutHeading = document.getElementById("about-heading");
+    const aboutIntro = document.getElementById("about-intro");
+    const heroVisual = document.querySelector(".hero-visual");
+    const skillsNote = document.getElementById("skills-note");
+    const skillsGrid = document.getElementById("skills-grid");
+    const projectsGrid = document.getElementById("projects-grid");
+    const certificatesGrid = document.getElementById("certificates-grid");
+    const contactDetails = document.getElementById("contact-details");
+    if (brandName) brandName.textContent = activeData.profile.name;
+    if (footerName) footerName.textContent = activeData.profile.name;
+    if (aboutHeading) aboutHeading.textContent = activeData.profile.name;
+    if (aboutLabel) aboutLabel.textContent = activeData.aboutMe.heading || "About Me";
+    if (aboutIntro) aboutIntro.textContent = activeData.aboutMe.description;
+    if (skillsNote) skillsNote.textContent = activeData.skillsNote;
+    if (heroVisual && activeData.profile.photo) {
+      const safePhoto = sanitizeImageSrc(activeData.profile.photo);
+      if (safePhoto) {
+        const adj = normalizePhotoAdjust(activeData.profile.photoAdjust);
+        heroVisual.classList.remove("is-shape-rounded", "is-shape-square", "is-shape-circle");
+        heroVisual.classList.add(`is-shape-${adj.shape}`);
+        const img = document.createElement("img");
+        img.className = "hero-photo";
+        img.src = safePhoto;
+        img.alt = activeData.profile.name;
+        img.referrerPolicy = "no-referrer";
+        img.style.objectFit = adj.fit;
+        img.style.objectPosition = `${adj.posX}% ${adj.posY}%`;
+        img.style.transformOrigin = `${adj.posX}% ${adj.posY}%`;
+        img.style.transform = adj.zoom === 100 ? "none" : `scale(${adj.zoom / 100})`;
+        heroVisual.replaceChildren(img);
+        heroVisual.removeAttribute("aria-hidden");
+      }
+    }
+    if (skillsGrid) {
+      skillsGrid.replaceChildren();
+      if (activeData.skills.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "card-body";
+        empty.textContent = "No skills added yet.";
+        skillsGrid.appendChild(empty);
+      } else {
+        for (const skill of activeData.skills) {
+          const card = document.createElement("article");
+          card.className = "skill-card";
+          const head = document.createElement("div");
+          head.className = "skill-card-head";
+          const iconBox = document.createElement("div");
+          iconBox.className = "skill-icon-box";
+          renderSkillGraphic(iconBox, skill, false);
+          const titleWrap = document.createElement("div");
+          const title = document.createElement("h3");
+          title.className = "card-title";
+          title.textContent = skill.name;
+          titleWrap.appendChild(title);
+          if (skill.category) {
+            const meta = document.createElement("p");
+            meta.className = "card-meta";
+            meta.textContent = skill.category;
+            titleWrap.appendChild(meta);
+          }
+          head.append(iconBox, titleWrap);
+          card.appendChild(head);
+          if (skill.description) {
+            const desc = document.createElement("p");
+            desc.className = "card-body";
+            desc.textContent = skill.description;
+            card.appendChild(desc);
+          }
+          skillsGrid.appendChild(card);
+        }
+      }
+    }
+    if (projectsGrid) {
+      projectsGrid.replaceChildren();
+      if (activeData.projects.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "card-body";
+        empty.textContent = "No projects added yet.";
+        projectsGrid.appendChild(empty);
+      } else {
+        activeData.projects.forEach((project, index) => {
+          const card = document.createElement("article");
+          card.className = index === 0 ? "project-card is-featured" : "project-card";
+          const preview = document.createElement("div");
+          preview.className = "project-preview";
+          const safeImg = sanitizeImageSrc(project.image);
+          if (safeImg) {
+            const img = document.createElement("img");
+            img.className = "project-preview-img";
+            img.src = safeImg;
+            img.alt = project.title;
+            img.loading = "lazy";
+            img.referrerPolicy = "no-referrer";
+            img.addEventListener("error", () => {
+              preview.replaceChildren(createProjectArtwork(index));
+            });
+            preview.appendChild(img);
+          } else {
+            preview.appendChild(createProjectArtwork(index));
+          }
+          card.appendChild(preview);
+          const content = document.createElement("div");
+          content.className = "project-content";
+          const num = document.createElement("p");
+          num.className = "project-index";
+          num.textContent = padIndex(index);
+          content.appendChild(num);
+          const title = document.createElement("h3");
+          title.className = "card-title project-title";
+          title.textContent = project.title;
+          content.appendChild(title);
+          if (project.description) {
+            const desc = document.createElement("p");
+            desc.className = "card-body project-description";
+            desc.textContent = project.description;
+            content.appendChild(desc);
+          }
+          if (Array.isArray(project.technologies) && project.technologies.length > 0) {
+            const tech = document.createElement("p");
+            tech.className = "project-tech";
+            project.technologies.forEach((item, techIndex) => {
+              if (techIndex > 0) {
+                const sep = document.createElement("span");
+                sep.className = "meta-separator";
+                sep.setAttribute("aria-hidden", "true");
+                sep.textContent = " \xB7 ";
+                tech.appendChild(sep);
+              }
+              const span = document.createElement("span");
+              span.textContent = item;
+              tech.appendChild(span);
+            });
+            content.appendChild(tech);
+          }
+          const linkRow = document.createElement("div");
+          linkRow.className = "card-link-row";
+          const safeUrl = sanitizeHref(project.link);
+          if (safeUrl) {
+            const link = document.createElement("a");
+            link.className = "card-link";
+            link.href = safeUrl;
+            if (safeUrl.startsWith("http")) {
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+            }
+            link.textContent = project.linkLabel || "View Project";
+            link.appendChild(createArrowIcon());
+            linkRow.appendChild(link);
+          } else {
+            const placeholderLink = document.createElement("span");
+            placeholderLink.className = "card-link-disabled";
+            placeholderLink.textContent = project.linkLabel || "View Project";
+            placeholderLink.title = "Add a project URL in the admin panel or src/data.js";
+            linkRow.appendChild(placeholderLink);
+          }
+          content.appendChild(linkRow);
+          card.appendChild(content);
+          projectsGrid.appendChild(card);
+        });
+      }
+    }
+    if (certificatesGrid) {
+      certificatesGrid.replaceChildren();
+      if (activeData.certificates.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "card-body";
+        empty.textContent = "No certificates added yet.";
+        certificatesGrid.appendChild(empty);
+      } else {
+        activeData.certificates.forEach((cert, index) => {
+          const row = document.createElement("article");
+          row.className = "certificate-row";
+          const num = document.createElement("span");
+          num.className = "certificate-num";
+          num.textContent = padIndex(index);
+          const titleWrap = document.createElement("div");
+          const title = document.createElement("h3");
+          title.className = "card-title";
+          title.textContent = cert.title;
+          titleWrap.appendChild(title);
+          if (cert.description) {
+            const desc = document.createElement("p");
+            desc.className = "certificate-desc";
+            desc.textContent = cert.description;
+            titleWrap.appendChild(desc);
+          }
+          const meta = document.createElement("p");
+          meta.className = "certificate-meta";
+          const issuer = document.createElement("span");
+          issuer.textContent = cert.issuer;
+          const sep = document.createElement("span");
+          sep.className = "meta-separator";
+          sep.setAttribute("aria-hidden", "true");
+          sep.textContent = " \xB7 ";
+          const date = document.createElement("span");
+          date.textContent = cert.date;
+          meta.append(issuer, sep, date);
+          const actionWrap = document.createElement("div");
+          actionWrap.className = "certificate-action";
+          const safeUrl = sanitizeHref(cert.link);
+          if (safeUrl) {
+            const link = document.createElement("a");
+            link.className = "card-link";
+            link.href = safeUrl;
+            if (safeUrl.startsWith("http")) {
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+            }
+            link.textContent = cert.linkLabel || "View Certificate";
+            link.appendChild(createArrowIcon());
+            actionWrap.appendChild(link);
+          } else {
+            const placeholderLink = document.createElement("span");
+            placeholderLink.className = "card-link-disabled";
+            placeholderLink.textContent = cert.linkLabel || "View Certificate";
+            placeholderLink.title = "Add a certificate URL in the admin panel or src/data.js";
+            actionWrap.appendChild(placeholderLink);
+          }
+          row.append(num, titleWrap, meta, actionWrap);
+          certificatesGrid.appendChild(row);
+        });
+      }
+    }
+    if (contactDetails) {
+      contactDetails.replaceChildren();
+      for (const row of activeData.contactOptions) {
+        const wrap = document.createElement("div");
+        wrap.className = "contact-detail-row";
+        const iconWrap = document.createElement("span");
+        iconWrap.className = "contact-link-icon";
+        iconWrap.setAttribute("aria-hidden", "true");
+        iconWrap.appendChild(createContactIcon(inferContactIconKind(row.label)));
+        const textWrap = document.createElement("div");
+        textWrap.className = "contact-detail-text";
+        const dt = document.createElement("dt");
+        dt.textContent = row.label;
+        const dd = document.createElement("dd");
+        const safeUrl = sanitizeHref(row.link);
+        if (safeUrl) {
+          const link = document.createElement("a");
+          link.className = "contact-detail-link";
+          link.href = safeUrl;
+          if (safeUrl.startsWith("http")) {
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+          }
+          link.textContent = row.value;
+          dd.appendChild(link);
+        } else {
+          dd.textContent = row.value;
+        }
+        textWrap.append(dt, dd);
+        wrap.append(iconWrap, textWrap);
+        contactDetails.appendChild(wrap);
+      }
+    }
+  }
+  function initSkillShowcase() {
+    const skills = activeData.skills;
+    const showcase = document.getElementById("skill-showcase");
+    const stage = document.getElementById("skill-showcase-stage");
+    const logoEl = document.getElementById("skill-showcase-logo");
+    const nameEl = document.getElementById("skill-showcase-name");
+    const barEl = document.getElementById("skill-showcase-bar");
+    if (!showcase || !stage || !logoEl || !nameEl) return;
+    if (!Array.isArray(skills) || skills.length === 0) {
+      showcase.hidden = true;
+      return;
+    }
+    showcase.hidden = false;
+    let currentIndex = 0;
+    const restartProgress = () => {
+      if (!barEl) return;
+      barEl.classList.remove("is-running");
+      void barEl.offsetWidth;
+      barEl.classList.add("is-running");
+    };
+    const paintCurrent = () => {
+      const skill = skills[currentIndex];
+      renderSkillGraphic(logoEl, skill, true);
+      nameEl.textContent = skill.name;
+      showcase.setAttribute("data-active-index", String(currentIndex));
+      restartProgress();
+    };
+    paintCurrent();
+    if (skills.length <= 1) return;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let fadeTimer = null;
+    window.setInterval(() => {
+      const nextIndex = getNextShowcaseIndex(currentIndex, skills.length);
+      if (prefersReducedMotion.matches) {
+        currentIndex = nextIndex;
+        paintCurrent();
+        return;
+      }
+      stage.classList.add("is-fading");
+      if (fadeTimer !== null) {
+        window.clearTimeout(fadeTimer);
+      }
+      fadeTimer = window.setTimeout(() => {
+        currentIndex = nextIndex;
+        paintCurrent();
+        stage.classList.remove("is-fading");
+        fadeTimer = null;
+      }, FADE_OUT_MS);
+    }, ROTATION_INTERVAL_MS);
+  }
+  function initNavigation() {
+    const header = document.getElementById("site-header");
+    const menuToggle = document.getElementById("menu-toggle");
+    const nav = document.getElementById("primary-nav");
+    const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+    const sections = navLinks.map((link) => document.getElementById(link.dataset.section || "")).filter(Boolean);
+    const setActiveSection = (sectionId) => {
+      for (const link of navLinks) {
+        const isMatch = link.dataset.section === sectionId;
+        link.classList.toggle("is-active", isMatch);
+        if (isMatch) {
+          link.setAttribute("aria-current", "true");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      }
+    };
+    const closeMenu = () => {
+      if (!menuToggle || !nav) return;
+      menuToggle.setAttribute("aria-expanded", "false");
+      nav.classList.remove("is-open");
+    };
+    if (menuToggle && nav) {
+      menuToggle.addEventListener("click", () => {
+        const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+        menuToggle.setAttribute("aria-expanded", String(!expanded));
+        nav.classList.toggle("is-open", !expanded);
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && nav.classList.contains("is-open")) {
+          closeMenu();
+          menuToggle.focus();
+        }
+      });
+      document.addEventListener("click", (event) => {
+        if (nav.classList.contains("is-open") && header && !header.contains(event.target)) {
+          closeMenu();
+        }
+      });
+    }
+    for (const link of document.querySelectorAll('a[href^="#"]')) {
+      const href = link.getAttribute("href") || "";
+      const sectionId = href.slice(1);
+      if (!sectionId || href === "#forgot-password") continue;
+      const target = document.getElementById(sectionId);
+      if (!target) continue;
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        closeMenu();
+        setActiveSection(sectionId);
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", `#${sectionId}`);
+        }
+      });
+    }
+    const updateActiveOnScroll = () => {
+      const headerOffset = (header ? header.offsetHeight : 72) + 48;
+      const scrollBottom = window.scrollY + window.innerHeight;
+      const pageHeight = document.documentElement.scrollHeight;
+      if (scrollBottom >= pageHeight - 16 && sections.length > 0) {
+        setActiveSection(sections[sections.length - 1].id);
+        return;
+      }
+      let currentId = sections[0] ? sections[0].id : "about";
+      for (const section of sections) {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= headerOffset) {
+          currentId = section.id;
+        }
+      }
+      setActiveSection(currentId);
+    };
+    let ticking = false;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(() => {
+          updateActiveOnScroll();
+          ticking = false;
+        });
+      },
+      { passive: true }
+    );
+    updateActiveOnScroll();
+  }
+  function initContactForm() {
+    const form = document.getElementById("contact-form");
+    const feedback = document.getElementById("contact-feedback");
+    if (!form || !feedback) return;
+    const fields = {
+      name: { input: document.getElementById("contact-name"), error: document.getElementById("error-name") },
+      email: { input: document.getElementById("contact-email"), error: document.getElementById("error-email") },
+      subject: { input: document.getElementById("contact-subject"), error: document.getElementById("error-subject") },
+      description: { input: document.getElementById("contact-description"), error: document.getElementById("error-description") }
+    };
+    const clearFieldError = (key) => {
+      const field = fields[key];
+      if (!field?.input || !field?.error) return;
+      field.input.classList.remove("is-invalid");
+      field.input.removeAttribute("aria-invalid");
+      field.error.textContent = "";
+    };
+    for (const [key, field] of Object.entries(fields)) {
+      field.input?.addEventListener("input", () => {
+        clearFieldError(key);
+        if (!feedback.hidden) {
+          feedback.hidden = true;
+          feedback.replaceChildren();
+        }
+      });
+    }
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const values = {
+        name: fields.name.input?.value ?? "",
+        email: fields.email.input?.value ?? "",
+        subject: fields.subject.input?.value ?? "",
+        description: fields.description.input?.value ?? ""
+      };
+      const result = validateContactForm(values);
+      for (const key of Object.keys(fields)) {
+        clearFieldError(key);
+      }
+      if (!result.valid) {
+        let firstInvalid = null;
+        for (const [key, message] of Object.entries(result.errors)) {
+          const field = fields[key];
+          if (!field?.input || !field?.error) continue;
+          field.input.classList.add("is-invalid");
+          field.input.setAttribute("aria-invalid", "true");
+          field.error.textContent = message;
+          if (!firstInvalid) firstInvalid = field.input;
+        }
+        feedback.hidden = true;
+        feedback.replaceChildren();
+        firstInvalid?.focus();
+        return;
+      }
+      const recipient = getPublicEmailRecipient();
+      const mailtoUrl = buildMailtoUrl(recipient, values);
+      const tempLink = document.createElement("a");
+      tempLink.href = mailtoUrl;
+      tempLink.style.display = "none";
+      document.body.appendChild(tempLink);
+      tempLink.click();
+      tempLink.remove();
+      feedback.replaceChildren();
+      const text = document.createTextNode(
+        `Your email app should open with a pre-filled draft to ${recipient}. No message was sent from this website. `
+      );
+      const fallbackLink = document.createElement("a");
+      fallbackLink.href = mailtoUrl;
+      fallbackLink.textContent = "Open draft in email app";
+      feedback.append(text, fallbackLink);
+      feedback.hidden = false;
+    });
+  }
+  function initAdminModal() {
+    const trigger = document.getElementById("admin-trigger");
+    const dialog = document.getElementById("admin-modal");
+    const closeBtn = document.getElementById("admin-close");
+    const form = document.getElementById("admin-form");
+    const emailInput = document.getElementById("admin-email");
+    const passwordInput = document.getElementById("admin-password");
+    const passwordError = document.getElementById("admin-password-error");
+    const forgotLink = document.getElementById("admin-forgot-link");
+    const notice = document.getElementById("admin-notice");
+    if (!trigger || !dialog || !closeBtn || !form || !emailInput || !passwordInput || !passwordError || !forgotLink || !notice) {
+      return;
+    }
+    const resetMessages = () => {
+      passwordError.textContent = "";
+      passwordInput.classList.remove("is-invalid");
+      passwordInput.removeAttribute("aria-invalid");
+      notice.textContent = "";
+      notice.hidden = true;
+    };
+    const openModal = () => {
+      emailInput.value = activeData.admin.prefilledEmail;
+      passwordInput.value = "";
+      resetMessages();
+      if (typeof dialog.showModal === "function") {
+        dialog.showModal();
+      } else {
+        dialog.setAttribute("open", "");
+      }
+      passwordInput.focus();
+    };
+    const closeModal = () => {
+      if (typeof dialog.close === "function" && dialog.open) {
+        dialog.close();
+      } else {
+        dialog.removeAttribute("open");
+      }
+      trigger.focus();
+    };
+    trigger.addEventListener("click", openModal);
+    closeBtn.addEventListener("click", closeModal);
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) {
+        closeModal();
+      }
+    });
+    dialog.addEventListener("close", () => {
+      passwordInput.value = "";
+      resetMessages();
+    });
+    passwordInput.addEventListener("input", () => {
+      passwordError.textContent = "";
+      passwordInput.classList.remove("is-invalid");
+      passwordInput.removeAttribute("aria-invalid");
+      if (!notice.hidden) {
+        notice.hidden = true;
+        notice.textContent = "";
+      }
+    });
+    forgotLink.addEventListener("click", (event) => {
+      event.preventDefault();
+      passwordError.textContent = "";
+      passwordInput.classList.remove("is-invalid");
+      passwordInput.removeAttribute("aria-invalid");
+      notice.textContent = "Password reset is not available yet.";
+      notice.hidden = false;
+    });
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      window.location.assign("./admin.html");
+    });
+  }
+  document.addEventListener("DOMContentLoaded", async () => {
+    activeData = await loadPortfolioData();
+    renderPortfolioContent();
+    initSkillShowcase();
+    initNavigation();
+    initContactForm();
+    // The profile button opens the dedicated admin login page.
+    document.getElementById("admin-trigger")?.addEventListener("click", () => {
+      window.location.assign("./admin.html");
+    });
+  });
+})();
+    </script>
+  </body>
+</html>
