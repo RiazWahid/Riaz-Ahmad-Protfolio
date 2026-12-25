@@ -1102,8 +1102,8 @@
         height: 48px;
         border-radius: 50%;
         border: 2px solid var(--paper);
-        background: var(--accent-deep);
-        color: #ffffff;
+        background: transparent;
+        overflow: hidden;
         box-shadow: 0 6px 20px rgba(23, 33, 29, 0.22);
         display: inline-flex;
         align-items: center;
@@ -1116,9 +1116,17 @@
           background-color var(--transition-fast);
       }
 
+      .admin-fab img {
+        position: absolute;
+        inset: 2px;
+        width: calc(100% - 4px);
+        height: calc(100% - 4px);
+        border-radius: 50%;
+      }
+
       .admin-fab:hover {
         transform: scale(1.08);
-        background: var(--accent);
+        background: transparent;
         border-color: var(--gold);
         box-shadow: 0 0 0 3px rgba(255, 207, 102, 0.28), 0 8px 22px rgba(28, 75, 55, 0.34);
       }
@@ -1257,7 +1265,12 @@
         }
 
         .hero-visual {
+          grid-row: 1;
           max-width: 460px;
+        }
+
+        .hero-copy {
+          grid-row: 2;
         }
 
         .skills-grid {
@@ -1677,20 +1690,7 @@
       aria-haspopup="dialog"
       aria-controls="admin-modal"
     >
-      <svg
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.85"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <circle cx="12" cy="8" r="4"></circle>
-        <path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path>
-      </svg>
+      <img id="admin-profile-image" alt="" hidden />
     </button>
 
     <dialog class="admin-dialog" id="admin-modal" aria-labelledby="admin-modal-title">
@@ -2350,6 +2350,7 @@
         heroVisual.removeAttribute("aria-hidden");
       }
     }
+
     if (skillsGrid) {
       skillsGrid.replaceChildren();
       if (activeData.skills.length === 0) {
@@ -2573,6 +2574,22 @@
         contactDetails.appendChild(wrap);
       }
     }
+  }
+  function setAdminProfilePhoto() {
+    const image = document.getElementById("admin-profile-image");
+    const photo = sanitizeImageSrc(activeData.profile.photo);
+    if (!image || !photo) return;
+
+    const adjustment = normalizePhotoAdjust(activeData.profile.photoAdjust);
+    image.style.objectFit = adjustment.fit;
+    image.style.objectPosition = `${adjustment.posX}% ${adjustment.posY}%`;
+    image.style.transformOrigin = `${adjustment.posX}% ${adjustment.posY}%`;
+    image.style.transform = adjustment.zoom === 100 ? "none" : `scale(${adjustment.zoom / 100})`;
+    image.addEventListener("error", () => {
+      image.hidden = true;
+    }, { once: true });
+    image.hidden = false;
+    image.src = photo;
   }
   function initSkillShowcase() {
     const skills = activeData.skills;
@@ -2859,6 +2876,7 @@
   document.addEventListener("DOMContentLoaded", async () => {
     activeData = await loadPortfolioData();
     renderPortfolioContent();
+    setAdminProfilePhoto();
     initSkillShowcase();
     initNavigation();
     initContactForm();
