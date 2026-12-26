@@ -17,10 +17,14 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://pppprfudwymcmpyoktjs.supabase.co" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.onload=null;this.media='all'"
     />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" /></noscript>
     <style>
       /* ============================================================================
          DESIGN SYSTEM — EDITORIAL BOTANICAL PORTFOLIO
@@ -821,6 +825,33 @@
         line-height: 1.5;
       }
 
+      .certificate-image {
+        display: block;
+        max-width: min(100%, 180px);
+        max-height: 120px;
+        margin-bottom: 0.65rem;
+        border-radius: var(--radius-sm);
+        object-fit: contain;
+        object-position: left center;
+      }
+
+      .portfolio-loading main > section {
+        display: none;
+      }
+
+      .portfolio-status {
+        min-height: 48vh;
+        display: grid;
+        place-items: center;
+        padding: 2rem;
+        color: var(--ink-secondary);
+        text-align: center;
+      }
+
+      .portfolio-status[hidden] {
+        display: none;
+      }
+
       .certificate-action {
         justify-self: end;
         white-space: nowrap;
@@ -1438,12 +1469,12 @@
       }
     </style>
   </head>
-  <body>
+  <body class="portfolio-loading">
     <a class="skip-link" href="#about">Skip to content</a>
 
     <header class="site-header" id="site-header">
       <div class="header-inner">
-        <a class="brand-link" href="#about" id="brand-name">[Your Name]</a>
+        <a class="brand-link" href="#about" id="brand-name">Portfolio</a>
 
         <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
           <a class="nav-link is-active" href="#about" data-section="about" aria-current="true">About Me</a>
@@ -1497,13 +1528,14 @@
       </div>
     </header>
 
-    <main>
+    <main aria-busy="true">
+      <p class="portfolio-status" id="portfolio-status" role="status" aria-live="polite">Loading portfolio…</p>
       <section class="section hero-section" id="about" aria-labelledby="about-heading">
         <div class="container hero-grid">
           <div class="hero-copy">
             <p class="section-label" id="about-label">About Me</p>
-            <h1 class="hero-title" id="about-heading">[Your Name]</h1>
-            <p class="hero-intro" id="about-intro">[About You]</p>
+            <h1 class="hero-title" id="about-heading"></h1>
+            <p class="hero-intro" id="about-intro"></p>
             <div class="hero-actions">
               <a class="btn-primary" href="#projects">View Projects</a>
               <a class="btn-secondary" href="#contact">Contact Me</a>
@@ -1545,7 +1577,7 @@
               <p class="section-index">01</p>
               <h2 class="section-heading" id="skills-heading">Skills</h2>
             </div>
-            <p class="section-subtitle" id="skills-note">[Skills and logos]</p>
+            <p class="section-subtitle" id="skills-note"></p>
           </div>
 
           <div class="skills-grid" id="skills-grid"></div>
@@ -1677,7 +1709,7 @@
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span class="footer-name" id="footer-name">[Your Name]</span>
+        <span class="footer-name" id="footer-name">Portfolio</span>
         <a class="footer-top-link" href="#about">Back to top</a>
       </div>
     </footer>
@@ -1762,116 +1794,9 @@
       </div>
     </dialog>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-    <script src="config.js"></script>
+    <script defer src="config.js"></script>
     <script>
 (() => {
-  // src/data.js
-  var PORTFOLIO_DATA = {
-    // 1. ABOUT ME SECTION
-    profile: {
-      name: "[Your Name]",
-      about: "[About You]"
-    },
-    // 2. SKILLS SECTION
-    // Add, remove, or reorder items inside this array.
-    // The centered showcase below the cards displays one logo at a time for 5 seconds.
-    skills: [
-      {
-        name: "[Skills and logos] \u2014 Skill 1",
-        shortName: "[Skills and logos]",
-        category: "Category",
-        description: "Replace with your skill name, category, and logo.",
-        logoImage: "",
-        logoKey: "code"
-      },
-      {
-        name: "[Skills and logos] \u2014 Skill 2",
-        shortName: "[Skills and logos]",
-        category: "Category",
-        description: "Replace with your skill name, category, and logo.",
-        logoImage: "",
-        logoKey: "layers"
-      },
-      {
-        name: "[Skills and logos] \u2014 Skill 3",
-        shortName: "[Skills and logos]",
-        category: "Category",
-        description: "Replace with your skill name, category, and logo.",
-        logoImage: "",
-        logoKey: "terminal"
-      }
-    ],
-    // Subtitle shown under the Skills heading
-    skillsNote: "[Skills and logos]",
-    // 3. PROJECTS SECTION
-    // Add, remove, or reorder project cards here.
-    // technologies is an array of short technology names.
-    projects: [
-      {
-        title: "[Projects] \u2014 Project Title 1",
-        description: "Replace with a concise summary of what this project does.",
-        technologies: ["Tech 1", "Tech 2", "Tech 3"],
-        linkLabel: "View Project",
-        linkUrl: ""
-      },
-      {
-        title: "[Projects] \u2014 Project Title 2",
-        description: "Replace with a concise summary of what this project does.",
-        technologies: ["Tech 1", "Tech 2"],
-        linkLabel: "View Project",
-        linkUrl: ""
-      },
-      {
-        title: "[Projects] \u2014 Project Title 3",
-        description: "Replace with a concise summary of what this project does.",
-        technologies: ["Tech 1", "Tech 2", "Tech 3"],
-        linkLabel: "View Project",
-        linkUrl: ""
-      }
-    ],
-    // 4. CERTIFICATES SECTION
-    // Add, remove, or reorder certificate cards here.
-    certificates: [
-      {
-        title: "[Certificates] \u2014 Certificate Title 1",
-        issuer: "Issuer Name",
-        date: "Date",
-        linkLabel: "View Certificate",
-        linkUrl: ""
-      },
-      {
-        title: "[Certificates] \u2014 Certificate Title 2",
-        issuer: "Issuer Name",
-        date: "Date",
-        linkLabel: "View Certificate",
-        linkUrl: ""
-      },
-      {
-        title: "[Certificates] \u2014 Certificate Title 3",
-        issuer: "Issuer Name",
-        date: "Date",
-        linkLabel: "View Certificate",
-        linkUrl: ""
-      }
-    ],
-    // 5. CONTACT SECTION
-    // publicEmail is also used as the recipient when the contact form opens the visitor's email app.
-    contact: {
-      phone: "[Phone]",
-      publicEmail: "[Public Email]",
-      location: "[Location]",
-      githubLabel: "[GitHub]",
-      githubUrl: "",
-      linkedinLabel: "[LinkedIn]",
-      linkedinUrl: ""
-    },
-    // ADMIN LOGIN MODAL (design-only — no authentication, never store a password here)
-    admin: {
-      prefilledEmail: "riazbalochr678@gmail.com"
-    }
-  };
-
   // src/portfolio-logic.js
   var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   function isValidEmail(value) {
@@ -1992,6 +1917,10 @@
     }
     return "";
   }
+  function isPlaceholderText(raw) {
+    const value = String(raw ?? "").trim();
+    return !value || /\[[^\]]+\]/.test(value) || /^replace with\b/i.test(value) || /^tech(?:nology)?\s+\d+$/i.test(value) || /^(category|issuer name|date)(?:\s*\d+)?$/i.test(value);
+  }
   function normalizePortfolioData(raw) {
     const src = raw && typeof raw === "object" ? raw : {};
     const rawProfile = src.profile && typeof src.profile === "object" ? src.profile : {};
@@ -2020,6 +1949,7 @@
       issuer: String(item?.issuer ?? "").trim(),
       date: String(item?.date ?? "").trim(),
       description: String(item?.description ?? "").trim(),
+      image: sanitizeImageSrc(item?.image ?? ""),
       link: String(item?.link ?? item?.linkUrl ?? "").trim(),
       linkLabel: String(item?.linkLabel ?? "View Certificate").trim() || "View Certificate"
     })) : [];
@@ -2059,16 +1989,16 @@
     }
     return {
       profile: {
-        name: String(rawProfile.name ?? "[Your Name]"),
+        name: String(rawProfile.name ?? ""),
         photo: sanitizeImageSrc(rawProfile.photo ?? ""),
         photoAdjust: normalizePhotoAdjust(rawProfile.photoAdjust)
       },
       aboutMe: {
-        heading: String(rawAbout.heading ?? "About Me"),
-        description: String(rawAbout.description ?? rawProfile.about ?? "[About You]")
+        heading: isPlaceholderText(rawAbout.heading) ? "About Me" : String(rawAbout.heading),
+        description: String(rawAbout.description ?? rawProfile.about ?? "")
       },
       skills,
-      skillsNote: String(src.skillsNote ?? "[Skills and logos]"),
+      skillsNote: String(src.skillsNote ?? ""),
       projects,
       certificates,
       contactOptions,
@@ -2084,6 +2014,7 @@
   var STORE_NAME = "portfolio";
   var CONTENT_KEY = "content";
   var SESSION_KEY = "portfolio_admin_demo_session";
+  var CACHE_MAX_STALE_MS = 24 * 60 * 60 * 1000;
   function openDatabase() {
     return new Promise((resolve, reject) => {
       if (typeof indexedDB === "undefined") {
@@ -2101,16 +2032,89 @@
       request.onerror = () => reject(request.error || new Error("Failed to open IndexedDB."));
     });
   }
-  async function loadPortfolioData() {
+  async function readPortfolioCache() {
     try {
-      const { data, error } = await db.from("portfolio").select("data").eq("id", 1).maybeSingle();
-      if (error) throw error;
-      return normalizePortfolioData(data ? data.data : PORTFOLIO_DATA);
+      const database = await openDatabase();
+      return await new Promise((resolve, reject) => {
+        const request = database.transaction(STORE_NAME, "readonly").objectStore(STORE_NAME).get(CONTENT_KEY);
+        request.onsuccess = () => {
+          database.close();
+          resolve(request.result || null);
+        };
+        request.onerror = () => {
+          database.close();
+          reject(request.error || new Error("Failed to read the portfolio cache."));
+        };
+      });
     } catch (err) {
-      console.error(err);
-      window.loadFailed = true;
-      return normalizePortfolioData(PORTFOLIO_DATA);
+      console.warn("Portfolio cache is unavailable:", err);
+      return null;
     }
+  }
+  async function writePortfolioCache(entry) {
+    try {
+      const database = await openDatabase();
+      await new Promise((resolve, reject) => {
+        const transaction = database.transaction(STORE_NAME, "readwrite");
+        transaction.objectStore(STORE_NAME).put(entry, CONTENT_KEY);
+        transaction.oncomplete = resolve;
+        transaction.onerror = () => reject(transaction.error || new Error("Failed to update the portfolio cache."));
+        transaction.onabort = () => reject(transaction.error || new Error("Portfolio cache update was aborted."));
+      });
+      database.close();
+    } catch (err) {
+      console.warn("Portfolio cache could not be updated:", err);
+    }
+  }
+  async function clearPortfolioCache() {
+    try {
+      const database = await openDatabase();
+      await new Promise((resolve, reject) => {
+        const transaction = database.transaction(STORE_NAME, "readwrite");
+        transaction.objectStore(STORE_NAME).delete(CONTENT_KEY);
+        transaction.oncomplete = resolve;
+        transaction.onerror = () => reject(transaction.error || new Error("Failed to clear the portfolio cache."));
+        transaction.onabort = () => reject(transaction.error || new Error("Portfolio cache clear was aborted."));
+      });
+      database.close();
+    } catch (err) {
+      console.warn("Portfolio cache could not be cleared:", err);
+    }
+  }
+  function publicPortfolioData(raw) {
+    const data = normalizePortfolioData(raw);
+    data.profile.name = isPlaceholderText(data.profile.name) ? "" : data.profile.name;
+    data.aboutMe.description = isPlaceholderText(data.aboutMe.description) ? "" : data.aboutMe.description;
+    data.skillsNote = isPlaceholderText(data.skillsNote) ? "" : data.skillsNote;
+    data.skills = data.skills
+      .filter((item) => !isPlaceholderText(item.name))
+      .map((item) => ({
+        ...item,
+        category: isPlaceholderText(item.category) ? "" : item.category,
+        description: isPlaceholderText(item.description) ? "" : item.description
+      }));
+    data.projects = data.projects
+      .filter((item) => !isPlaceholderText(item.title))
+      .map((item) => ({
+        ...item,
+        description: isPlaceholderText(item.description) ? "" : item.description,
+        technologies: item.technologies.filter((technology) => !isPlaceholderText(technology))
+      }));
+    data.certificates = data.certificates
+      .filter((item) => !isPlaceholderText(item.title))
+      .map((item) => ({
+        ...item,
+        issuer: isPlaceholderText(item.issuer) ? "" : item.issuer,
+        date: isPlaceholderText(item.date) ? "" : item.date,
+        description: isPlaceholderText(item.description) ? "" : item.description
+      }));
+    data.contactOptions = data.contactOptions.filter((item) =>
+      !isPlaceholderText(item.value) && !isPlaceholderText(item.label)
+    );
+    return data;
+  }
+  function hasPublishedPortfolio(data) {
+    return Boolean(data.profile.name);
   }
   function setDemoAdminSession(active) {
     try {
@@ -2127,7 +2131,11 @@
   var SVG_NS = "http://www.w3.org/2000/svg";
   var ROTATION_INTERVAL_MS = 5e3;
   var FADE_OUT_MS = 450;
-  var activeData = normalizePortfolioData(PORTFOLIO_DATA);
+  var skillShowcaseTimer = null;
+  var skillFadeTimer = null;
+  var cacheExpirationTimer = null;
+  var activeData = normalizePortfolioData({});
+  var defaultHeroArtwork = document.querySelector(".hero-visual .hero-artwork");
   function padIndex(index) {
     return String(index + 1).padStart(2, "0");
   }
@@ -2297,6 +2305,7 @@
       img.src = safeImageUrl;
       img.alt = `${skill.name} ${preferLogo ? "logo" : "image"}`;
       img.loading = "lazy";
+      img.decoding = "async";
       img.referrerPolicy = "no-referrer";
       img.addEventListener("error", () => {
         container.replaceChildren(createSvgIcon(skill.logoKey));
@@ -2311,7 +2320,7 @@
       (opt) => opt.label.toLowerCase().includes("mail")
     );
     if (emailOption?.value) return emailOption.value;
-    return "[Public Email]";
+    return "";
   }
   function renderPortfolioContent() {
     const brandName = document.getElementById("brand-name");
@@ -2325,8 +2334,8 @@
     const projectsGrid = document.getElementById("projects-grid");
     const certificatesGrid = document.getElementById("certificates-grid");
     const contactDetails = document.getElementById("contact-details");
-    if (brandName) brandName.textContent = activeData.profile.name;
-    if (footerName) footerName.textContent = activeData.profile.name;
+    if (brandName) brandName.textContent = activeData.profile.name || "Portfolio";
+    if (footerName) footerName.textContent = activeData.profile.name || "Portfolio";
     if (aboutHeading) aboutHeading.textContent = activeData.profile.name;
     if (aboutLabel) aboutLabel.textContent = activeData.aboutMe.heading || "About Me";
     if (aboutIntro) aboutIntro.textContent = activeData.aboutMe.description;
@@ -2341,6 +2350,9 @@
         img.className = "hero-photo";
         img.src = safePhoto;
         img.alt = activeData.profile.name;
+        img.loading = "eager";
+        img.fetchPriority = "high";
+        img.decoding = "async";
         img.referrerPolicy = "no-referrer";
         img.style.objectFit = adj.fit;
         img.style.objectPosition = `${adj.posX}% ${adj.posY}%`;
@@ -2349,6 +2361,10 @@
         heroVisual.replaceChildren(img);
         heroVisual.removeAttribute("aria-hidden");
       }
+    } else if (heroVisual && defaultHeroArtwork) {
+      heroVisual.classList.remove("is-shape-rounded", "is-shape-square", "is-shape-circle");
+      if (!heroVisual.contains(defaultHeroArtwork)) heroVisual.replaceChildren(defaultHeroArtwork);
+      heroVisual.setAttribute("aria-hidden", "true");
     }
 
     if (skillsGrid) {
@@ -2410,6 +2426,7 @@
             img.src = safeImg;
             img.alt = project.title;
             img.loading = "lazy";
+            img.decoding = "async";
             img.referrerPolicy = "no-referrer";
             img.addEventListener("error", () => {
               preview.replaceChildren(createProjectArtwork(index));
@@ -2497,6 +2514,16 @@
           const title = document.createElement("h3");
           title.className = "card-title";
           title.textContent = cert.title;
+          if (cert.image) {
+            const image = document.createElement("img");
+            image.className = "certificate-image";
+            image.src = cert.image;
+            image.alt = `${cert.title} certificate`;
+            image.loading = "lazy";
+            image.decoding = "async";
+            image.referrerPolicy = "no-referrer";
+            titleWrap.appendChild(image);
+          }
           titleWrap.appendChild(title);
           if (cert.description) {
             const desc = document.createElement("p");
@@ -2506,15 +2533,25 @@
           }
           const meta = document.createElement("p");
           meta.className = "certificate-meta";
-          const issuer = document.createElement("span");
-          issuer.textContent = cert.issuer;
-          const sep = document.createElement("span");
-          sep.className = "meta-separator";
-          sep.setAttribute("aria-hidden", "true");
-          sep.textContent = " \xB7 ";
-          const date = document.createElement("span");
-          date.textContent = cert.date;
-          meta.append(issuer, sep, date);
+          if (cert.issuer || cert.date) {
+            if (cert.issuer) {
+              const issuer = document.createElement("span");
+              issuer.textContent = cert.issuer;
+              meta.appendChild(issuer);
+            }
+            if (cert.issuer && cert.date) {
+              const sep = document.createElement("span");
+              sep.className = "meta-separator";
+              sep.setAttribute("aria-hidden", "true");
+              sep.textContent = " \xB7 ";
+              meta.appendChild(sep);
+            }
+            if (cert.date) {
+              const date = document.createElement("span");
+              date.textContent = cert.date;
+              meta.appendChild(date);
+            }
+          }
           const actionWrap = document.createElement("div");
           actionWrap.className = "certificate-action";
           const safeUrl = sanitizeHref(cert.link);
@@ -2536,7 +2573,8 @@
             placeholderLink.title = "Add a certificate URL in the admin panel or src/data.js";
             actionWrap.appendChild(placeholderLink);
           }
-          row.append(num, titleWrap, meta, actionWrap);
+          if (cert.issuer || cert.date) row.append(num, titleWrap, meta, actionWrap);
+          else row.append(num, titleWrap, actionWrap);
           certificatesGrid.appendChild(row);
         });
       }
@@ -2578,7 +2616,11 @@
   function setAdminProfilePhoto() {
     const image = document.getElementById("admin-profile-image");
     const photo = sanitizeImageSrc(activeData.profile.photo);
-    if (!image || !photo) return;
+    if (!image) return;
+    if (!photo) {
+      image.hidden = true;
+      return;
+    }
 
     const adjustment = normalizePhotoAdjust(activeData.profile.photoAdjust);
     image.style.objectFit = adjustment.fit;
@@ -2598,6 +2640,10 @@
     const logoEl = document.getElementById("skill-showcase-logo");
     const nameEl = document.getElementById("skill-showcase-name");
     const barEl = document.getElementById("skill-showcase-bar");
+    if (skillShowcaseTimer !== null) window.clearInterval(skillShowcaseTimer);
+    if (skillFadeTimer !== null) window.clearTimeout(skillFadeTimer);
+    skillShowcaseTimer = null;
+    skillFadeTimer = null;
     if (!showcase || !stage || !logoEl || !nameEl) return;
     if (!Array.isArray(skills) || skills.length === 0) {
       showcase.hidden = true;
@@ -2621,8 +2667,7 @@
     paintCurrent();
     if (skills.length <= 1) return;
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let fadeTimer = null;
-    window.setInterval(() => {
+    skillShowcaseTimer = window.setInterval(() => {
       const nextIndex = getNextShowcaseIndex(currentIndex, skills.length);
       if (prefersReducedMotion.matches) {
         currentIndex = nextIndex;
@@ -2630,14 +2675,14 @@
         return;
       }
       stage.classList.add("is-fading");
-      if (fadeTimer !== null) {
-        window.clearTimeout(fadeTimer);
+      if (skillFadeTimer !== null) {
+        window.clearTimeout(skillFadeTimer);
       }
-      fadeTimer = window.setTimeout(() => {
+      skillFadeTimer = window.setTimeout(() => {
         currentIndex = nextIndex;
         paintCurrent();
         stage.classList.remove("is-fading");
-        fadeTimer = null;
+        skillFadeTimer = null;
       }, FADE_OUT_MS);
     }, ROTATION_INTERVAL_MS);
   }
@@ -2873,17 +2918,94 @@
       window.location.assign("./admin.html");
     });
   }
-  document.addEventListener("DOMContentLoaded", async () => {
-    activeData = await loadPortfolioData();
+  function displayPortfolioData(raw) {
+    const data = publicPortfolioData(raw);
+    if (!hasPublishedPortfolio(data)) return false;
+    activeData = data;
     renderPortfolioContent();
     setAdminProfilePhoto();
     initSkillShowcase();
+    document.body.classList.remove("portfolio-loading");
+    const status = document.getElementById("portfolio-status");
+    if (status) status.hidden = true;
+    document.querySelector("main")?.setAttribute("aria-busy", "false");
+    return true;
+  }
+  function showPortfolioStatus(message) {
+    const status = document.getElementById("portfolio-status");
+    if (status) {
+      status.textContent = message;
+      status.hidden = false;
+    }
+    document.body.classList.add("portfolio-loading");
+    document.querySelector("main")?.setAttribute("aria-busy", "false");
+  }
+  function scheduleCacheExpiration(fetchedAt) {
+    const remaining = Math.max(0, CACHE_MAX_STALE_MS - (Date.now() - fetchedAt));
+    if (cacheExpirationTimer !== null) window.clearTimeout(cacheExpirationTimer);
+    cacheExpirationTimer = window.setTimeout(() => {
+      if (document.body.classList.contains("portfolio-loading")) return;
+      activeData = normalizePortfolioData({});
+      renderPortfolioContent();
+      setAdminProfilePhoto();
+      initSkillShowcase();
+      showPortfolioStatus("Cached portfolio content expired. Reload to check for updates.");
+    }, remaining);
+  }
+  async function fetchPublishedPortfolio() {
+    const endpoint = new URL(`${window.PORTFOLIO_SUPABASE_URL}/rest/v1/portfolio`);
+    endpoint.searchParams.set("select", "data");
+    endpoint.searchParams.set("id", "eq.1");
+    const publishableKey = window.PORTFOLIO_SUPABASE_PUBLISHABLE_KEY;
+    const response = await fetch(endpoint, {
+      headers: {
+        apikey: publishableKey,
+        Authorization: `Bearer ${publishableKey}`
+      }
+    });
+    if (!response.ok) throw new Error(`Supabase portfolio request failed (${response.status}).`);
+    const rows = await response.json();
+    return Array.isArray(rows) ? rows[0] || null : null;
+  }
+  document.addEventListener("DOMContentLoaded", async () => {
     initNavigation();
     initContactForm();
     // The profile button opens the dedicated admin login page.
     document.getElementById("admin-trigger")?.addEventListener("click", () => {
       window.location.assign("./admin.html");
     });
+
+    const cached = await readPortfolioCache();
+    let hasDisplayedContent = false;
+    if (cached && Number.isFinite(cached.fetchedAt) && Date.now() - cached.fetchedAt <= CACHE_MAX_STALE_MS) {
+      hasDisplayedContent = displayPortfolioData(cached.data);
+      if (hasDisplayedContent) scheduleCacheExpiration(cached.fetchedAt);
+    }
+
+    try {
+      const row = await fetchPublishedPortfolio();
+
+      if (!row || !displayPortfolioData(row.data)) {
+        await clearPortfolioCache();
+        activeData = normalizePortfolioData({});
+        renderPortfolioContent();
+        setAdminProfilePhoto();
+        initSkillShowcase();
+        showPortfolioStatus("Portfolio content has not been published yet.");
+        return;
+      }
+
+      await writePortfolioCache({
+        data: row.data,
+        fetchedAt: Date.now()
+      });
+      scheduleCacheExpiration(Date.now());
+    } catch (error) {
+      console.error("Could not refresh published portfolio content:", error);
+      if (!hasDisplayedContent) {
+        showPortfolioStatus("Portfolio content is temporarily unavailable. Please try again later.");
+      }
+    }
   });
 })();
     </script>
